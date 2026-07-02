@@ -15,8 +15,13 @@ const nunito = Nunito({
 });
 
 export const metadata: Metadata = {
+  // Absolute base for og:image URLs — WhatsApp/Facebook crawlers require a
+  // public https URL. Netlify injects URL at build time; NEXT_PUBLIC_SITE_URL
+  // overrides it (set this if you use a custom domain not configured in Netlify).
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+    process.env.NEXT_PUBLIC_SITE_URL ??
+      process.env.URL ??
+      "http://localhost:3000",
   ),
   title: "Academy — Best Tutoring for Elementary, Junior & Senior High, and Gap Year",
   description:
